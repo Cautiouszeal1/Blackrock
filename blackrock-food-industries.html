@@ -1,0 +1,1636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Blackrock Food Industries Limited</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0F0F0F;
+    --dark: #1A1A1A;
+    --forest: #1E3A2F;
+    --forest-mid: #2D5842;
+    --forest-light: #3D7A58;
+    --gold: #C8960C;
+    --gold-light: #E8B420;
+    --cream: #FAF7F0;
+    --cream-mid: #F0EBE0;
+    --white: #FFFFFF;
+    --gray-1: #F5F4F0;
+    --gray-2: #E8E6E0;
+    --gray-3: #B0ADA5;
+    --gray-4: #6B6860;
+    --gray-5: #3A3834;
+    --text-main: #1A1A1A;
+    --text-muted: #6B6860;
+    --text-light: #B0ADA5;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-main);
+    background: var(--cream);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(15, 15, 15, 0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200, 150, 12, 0.2);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+
+  .nav-logo-icon {
+    width: 38px; height: 38px;
+    background: var(--gold);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 700;
+    color: var(--black);
+  }
+
+  .nav-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px; font-weight: 600;
+    color: var(--white);
+    line-height: 1.2;
+  }
+
+  .nav-logo-text span {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px; font-weight: 400;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 13px; font-weight: 400;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--black) !important;
+    padding: 8px 20px;
+    border-radius: var(--radius-sm);
+    font-weight: 600 !important;
+    font-size: 12px !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--gold-light) !important; color: var(--black) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--black);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .hero-left {
+    padding: 140px 5% 80px 8%;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative; z-index: 2;
+  }
+
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .hero-eyebrow-line {
+    width: 40px; height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-eyebrow-text {
+    font-size: 11px; font-weight: 500;
+    color: var(--gold);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5vw, 68px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.08;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.75;
+    max-width: 420px;
+    margin-bottom: 44px;
+  }
+
+  .hero-actions {
+    display: flex; align-items: center; gap: 20px;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    padding: 14px 32px;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    font-weight: 600; font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: background 0.2s, transform 0.15s;
+    border: 2px solid var(--gold);
+  }
+
+  .btn-primary:hover { background: var(--gold-light); border-color: var(--gold-light); transform: translateY(-1px); }
+
+  .btn-outline {
+    color: rgba(255,255,255,0.8);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 14px 32px;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    font-weight: 400; font-size: 13px;
+    letter-spacing: 0.04em;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    margin-top: 60px;
+    display: flex; gap: 40px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .stat-item {}
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 600;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px; font-weight: 400;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  .hero-right {
+    position: relative;
+    background: var(--forest);
+    overflow: hidden;
+  }
+
+  .hero-right-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 40px,
+        rgba(200,150,12,0.04) 40px,
+        rgba(200,150,12,0.04) 41px
+      );
+  }
+
+  .hero-right-content {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 60px;
+  }
+
+  .hero-division-cards {
+    display: flex; flex-direction: column; gap: 16px;
+  }
+
+  .division-card {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(200,150,12,0.2);
+    border-radius: var(--radius-md);
+    padding: 20px 24px;
+    display: flex; align-items: center; gap: 16px;
+    transition: border-color 0.2s;
+  }
+
+  .division-card:hover { border-color: rgba(200,150,12,0.5); }
+
+  .division-icon {
+    width: 42px; height: 42px; flex-shrink: 0;
+    background: var(--gold);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+
+  .division-card-text h4 {
+    font-size: 14px; font-weight: 600;
+    color: var(--white);
+    margin-bottom: 3px;
+  }
+
+  .division-card-text p {
+    font-size: 12px; color: rgba(255,255,255,0.5);
+  }
+
+  .hero-badge {
+    position: absolute; top: 60px; right: 60px;
+    background: var(--gold);
+    color: var(--black);
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .hero-badge strong {
+    font-size: 22px; font-weight: 700; line-height: 1;
+  }
+
+  .hero-badge small {
+    font-family: 'Inter', sans-serif;
+    font-size: 9px; font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    margin-top: 4px;
+  }
+
+  /* ── SECTION COMMONS ── */
+  .section { padding: 100px 8%; }
+
+  .section-eyebrow {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .section-eyebrow-line {
+    width: 30px; height: 1px;
+    background: var(--gold);
+  }
+
+  .section-eyebrow-text {
+    font-size: 11px; font-weight: 500;
+    color: var(--gold);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 3.5vw, 46px);
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.12;
+    margin-bottom: 16px;
+  }
+
+  .section-title em {
+    font-style: normal;
+    color: var(--forest-mid);
+  }
+
+  .section-sub {
+    font-size: 16px; color: var(--text-muted);
+    line-height: 1.75; max-width: 540px;
+  }
+
+  /* ── ABOUT ── */
+  .about { background: var(--white); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-top: 60px;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-img-block {
+    background: var(--forest);
+    border-radius: var(--radius-lg);
+    aspect-ratio: 4/3;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .about-img-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 30px, rgba(200,150,12,0.06) 30px, rgba(200,150,12,0.06) 31px),
+      repeating-linear-gradient(90deg, transparent, transparent 30px, rgba(200,150,12,0.06) 30px, rgba(200,150,12,0.06) 31px);
+  }
+
+  .about-img-text {
+    text-align: center; position: relative; z-index: 1;
+    padding: 30px;
+  }
+
+  .about-img-text .big-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 100px; font-weight: 700;
+    color: rgba(200,150,12,0.15);
+    line-height: 1; display: block;
+  }
+
+  .about-img-text .tagline {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 600;
+    color: var(--white);
+    line-height: 1.3;
+    margin-top: -20px;
+  }
+
+  .about-img-text .tagline em {
+    font-style: normal; color: var(--gold);
+  }
+
+  .about-float-card {
+    position: absolute; bottom: -24px; right: -24px;
+    background: var(--gold);
+    color: var(--black);
+    border-radius: var(--radius-md);
+    padding: 20px 24px;
+    min-width: 180px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  }
+
+  .about-float-card strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 32px; font-weight: 700; line-height: 1;
+  }
+
+  .about-float-card span {
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.05em;
+    margin-top: 6px; display: block;
+    opacity: 0.75;
+  }
+
+  .about-content {}
+
+  .about-mission-cards {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px; margin-top: 36px;
+  }
+
+  .mission-card {
+    background: var(--gray-1);
+    border: 1px solid var(--gray-2);
+    border-radius: var(--radius-md);
+    padding: 20px;
+  }
+
+  .mission-card-icon {
+    width: 36px; height: 36px;
+    background: var(--forest);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+
+  .mission-card h4 {
+    font-size: 13px; font-weight: 600; color: var(--forest);
+    letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 6px;
+  }
+
+  .mission-card p {
+    font-size: 13px; color: var(--text-muted); line-height: 1.6;
+  }
+
+  .values-list {
+    margin-top: 32px;
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+
+  .value-tag {
+    background: var(--forest);
+    color: var(--white);
+    font-size: 12px; font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 100px;
+    letter-spacing: 0.03em;
+  }
+
+  /* ── DIVISIONS ── */
+  .divisions { background: var(--cream); }
+
+  .divisions-header {
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 40px; align-items: end;
+    margin-bottom: 60px;
+  }
+
+  .divisions-tabs {
+    display: flex; gap: 4px;
+    background: var(--gray-2);
+    padding: 4px;
+    border-radius: var(--radius-md);
+  }
+
+  .tab-btn {
+    padding: 8px 18px;
+    background: none;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px; font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tab-btn.active {
+    background: var(--forest);
+    color: var(--white);
+  }
+
+  .tab-btn:hover:not(.active) {
+    color: var(--text-main);
+  }
+
+  .division-panel { display: none; }
+  .division-panel.active { display: block; }
+
+  .division-main {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: start;
+  }
+
+  .division-info {}
+
+  .division-badge {
+    display: inline-block;
+    background: var(--forest);
+    color: var(--gold);
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+
+  .division-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px; font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .division-info p {
+    font-size: 15px; color: var(--text-muted); line-height: 1.75;
+    margin-bottom: 32px;
+  }
+
+  .product-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .product-card {
+    background: var(--white);
+    border: 1px solid var(--gray-2);
+    border-radius: var(--radius-md);
+    padding: 18px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .product-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .product-card-emoji {
+    font-size: 24px; margin-bottom: 10px; display: block;
+  }
+
+  .product-card h5 {
+    font-size: 13px; font-weight: 600; color: var(--text-main);
+    margin-bottom: 4px;
+  }
+
+  .product-card p {
+    font-size: 12px; color: var(--text-muted); line-height: 1.5; margin: 0;
+  }
+
+  .division-highlights {
+    background: var(--forest);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    color: var(--white);
+  }
+
+  .division-highlights h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+
+  .highlight-list {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+
+  .highlight-list li {
+    display: flex; align-items: flex-start; gap: 12px;
+    font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.6;
+  }
+
+  .highlight-dot {
+    width: 6px; height: 6px; flex-shrink: 0;
+    background: var(--gold);
+    border-radius: 50%;
+    margin-top: 7px;
+  }
+
+  .market-box {
+    margin-top: 32px;
+    background: rgba(200,150,12,0.12);
+    border: 1px solid rgba(200,150,12,0.25);
+    border-radius: var(--radius-md);
+    padding: 20px;
+  }
+
+  .market-box h5 {
+    font-size: 11px; font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .market-box p {
+    font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.6; margin: 0;
+  }
+
+  /* ── MARKET ── */
+  .market { background: var(--white); }
+
+  .market-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+    margin-top: 60px;
+  }
+
+  .market-opportunity-cards {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .opp-card {
+    padding: 28px 24px;
+    border: 1px solid var(--gray-2);
+    border-radius: var(--radius-md);
+    position: relative; overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .opp-card:hover { border-color: var(--gold); }
+
+  .opp-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--gold);
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  }
+
+  .opp-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 700; line-height: 1;
+    color: var(--forest);
+    margin-bottom: 8px;
+  }
+
+  .opp-label {
+    font-size: 13px; font-weight: 500; color: var(--text-main);
+    margin-bottom: 8px;
+  }
+
+  .opp-desc {
+    font-size: 12px; color: var(--text-muted); line-height: 1.55;
+  }
+
+  .market-advantages {}
+
+  .advantage-item {
+    display: flex; gap: 20px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--gray-2);
+  }
+
+  .advantage-item:last-child { border-bottom: none; }
+
+  .advantage-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 700;
+    color: var(--gray-2);
+    line-height: 1; flex-shrink: 0;
+    min-width: 50px;
+  }
+
+  .advantage-content h4 {
+    font-size: 15px; font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 6px;
+  }
+
+  .advantage-content p {
+    font-size: 14px; color: var(--text-muted); line-height: 1.65;
+  }
+
+  /* ── FRESHPOT ── */
+  .freshpot {
+    background: var(--forest);
+    padding: 100px 8%;
+    position: relative; overflow: hidden;
+  }
+
+  .freshpot-bg {
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(135deg, transparent, transparent 50px, rgba(200,150,12,0.03) 50px, rgba(200,150,12,0.03) 51px);
+    pointer-events: none;
+  }
+
+  .freshpot-inner {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+
+  .freshpot-left {}
+
+  .freshpot-logo {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 32px;
+  }
+
+  .freshpot-icon {
+    width: 56px; height: 56px;
+    background: var(--gold);
+    border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+  }
+
+  .freshpot-wordmark {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px; font-weight: 700;
+    line-height: 1;
+  }
+
+  .freshpot-wordmark strong { color: var(--gold); }
+  .freshpot-wordmark span {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px; font-weight: 400;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.12em; text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .freshpot-left h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 700; color: var(--white);
+    line-height: 1.15; margin-bottom: 16px;
+  }
+
+  .freshpot-left h2 em { font-style: normal; color: var(--gold); }
+
+  .freshpot-left p {
+    font-size: 15px; color: rgba(255,255,255,0.6);
+    line-height: 1.75; margin-bottom: 36px;
+  }
+
+  .freshpot-features {
+    display: flex; flex-direction: column; gap: 16px;
+    margin-bottom: 36px;
+  }
+
+  .freshpot-feature {
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+
+  .feature-check {
+    width: 24px; height: 24px; flex-shrink: 0;
+    background: rgba(200,150,12,0.15);
+    border: 1px solid rgba(200,150,12,0.4);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; color: var(--gold);
+    margin-top: 2px;
+  }
+
+  .freshpot-feature-text strong {
+    display: block; font-size: 14px; font-weight: 600; color: var(--white);
+    margin-bottom: 3px;
+  }
+
+  .freshpot-feature-text span {
+    font-size: 13px; color: rgba(255,255,255,0.5);
+  }
+
+  .freshpot-right {}
+
+  .target-markets {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(200,150,12,0.15);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+  }
+
+  .target-markets h4 {
+    font-size: 11px; font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.14em; text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .target-market-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .target-item {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    font-size: 13px; color: rgba(255,255,255,0.7);
+    display: flex; align-items: center; gap: 10px;
+    transition: background 0.2s;
+  }
+
+  .target-item:hover { background: rgba(200,150,12,0.1); }
+
+  .target-item-dot {
+    width: 6px; height: 6px; flex-shrink: 0;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+
+  /* ── IMPACT ── */
+  .impact { background: var(--cream); }
+
+  .impact-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 24px; margin-top: 60px;
+  }
+
+  .impact-card {
+    background: var(--white);
+    border: 1px solid var(--gray-2);
+    border-radius: var(--radius-lg);
+    padding: 32px 28px;
+    text-align: center;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+
+  .impact-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+  }
+
+  .impact-card-icon {
+    font-size: 36px; margin-bottom: 16px; display: block;
+  }
+
+  .impact-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 700; color: var(--forest);
+    line-height: 1; margin-bottom: 8px;
+  }
+
+  .impact-card h4 {
+    font-size: 14px; font-weight: 600; color: var(--text-main);
+    margin-bottom: 8px;
+  }
+
+  .impact-card p {
+    font-size: 13px; color: var(--text-muted); line-height: 1.6;
+  }
+
+  /* ── INVESTMENT ── */
+  .investment { background: var(--black); padding: 100px 8%; }
+
+  .investment-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: start;
+    margin-top: 60px;
+  }
+
+  .investment h2 { color: var(--white); }
+  .investment .section-title em { color: var(--gold); }
+  .investment .section-sub { color: rgba(255,255,255,0.5); }
+
+  .funding-areas {
+    display: flex; flex-direction: column; gap: 0;
+  }
+
+  .funding-row {
+    display: flex; align-items: center; gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .funding-row:last-child { border-bottom: none; }
+
+  .funding-icon {
+    width: 42px; height: 42px; flex-shrink: 0;
+    background: rgba(200,150,12,0.1);
+    border: 1px solid rgba(200,150,12,0.25);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+
+  .funding-text h4 {
+    font-size: 14px; font-weight: 600; color: var(--white);
+    margin-bottom: 3px;
+  }
+
+  .funding-text p {
+    font-size: 12px; color: rgba(255,255,255,0.4); line-height: 1.5;
+  }
+
+  .investment-cta-box {
+    background: var(--forest);
+    border: 1px solid rgba(200,150,12,0.2);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+  }
+
+  .investment-cta-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; font-weight: 600; color: var(--white);
+    line-height: 1.2; margin-bottom: 16px;
+  }
+
+  .investment-cta-box h3 em { font-style: normal; color: var(--gold); }
+
+  .investment-cta-box p {
+    font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.7;
+    margin-bottom: 28px;
+  }
+
+  .outcomes-list {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .outcomes-list li {
+    font-size: 13px; color: rgba(255,255,255,0.8);
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .outcome-check {
+    width: 18px; height: 18px; flex-shrink: 0;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; color: var(--black);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    padding: 60px 8% 40px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .footer-top {
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 40px; margin-bottom: 40px;
+  }
+
+  .footer-brand p {
+    font-size: 13px; color: rgba(255,255,255,0.4);
+    line-height: 1.75; margin-top: 16px; max-width: 240px;
+  }
+
+  .footer-col h5 {
+    font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.5);
+    letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a {
+    color: rgba(255,255,255,0.55);
+    text-decoration: none; font-size: 13px;
+    transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    padding-top: 32px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .footer-bottom p {
+    font-size: 12px; color: rgba(255,255,255,0.3);
+  }
+
+  .footer-bottom span {
+    color: var(--gold);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .about-grid, .market-grid, .freshpot-inner, .investment-grid,
+    .division-main, .divisions-header { grid-template-columns: 1fr; }
+    .impact-grid { grid-template-columns: 1fr 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .about-float-card { right: 0; bottom: -20px; }
+    .divisions-header { gap: 20px; }
+  }
+
+  @media (max-width: 600px) {
+    .section { padding: 64px 5%; }
+    .impact-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .market-opportunity-cards { grid-template-columns: 1fr; }
+    .hero-stats { flex-direction: column; gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">B</div>
+    <div class="nav-logo-text">
+      Blackrock Food
+      <span>Industries Limited</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#divisions">Divisions</a></li>
+    <li><a href="#market">Market</a></li>
+    <li><a href="#freshpot">FreshPOT</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#invest" class="nav-cta">Partner With Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span class="hero-eyebrow-text">Delivering Quality Since Day One</span>
+    </div>
+    <h1>From Farm<br>to <em>Table,</em><br>Done Right.</h1>
+    <p class="hero-desc">
+      Blackrock Food Industries Limited is Nigeria's emerging leader in food processing, packaging, and distribution — bringing nutritious, affordable products to homes, retailers, and institutions across West Africa.
+    </p>
+    <div class="hero-actions">
+      <a href="#divisions" class="btn-primary">Explore Our Products</a>
+      <a href="#invest" class="btn-outline">Investment Opportunities</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Business Divisions</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Product Lines</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5yr</div>
+        <div class="stat-label">Growth Roadmap</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-pattern"></div>
+    <div class="hero-right-content">
+      <div class="hero-badge">
+        <strong>NG</strong>
+        <small>Made in Nigeria</small>
+      </div>
+      <div class="hero-division-cards">
+        <div class="division-card">
+          <div class="division-icon">🍟</div>
+          <div class="division-card-text">
+            <h4>Blackrock Snacks</h4>
+            <p>Plantain chips, potato crisps & more</p>
+          </div>
+        </div>
+        <div class="division-card">
+          <div class="division-icon">🌾</div>
+          <div class="division-card-text">
+            <h4>Agro Commodities</h4>
+            <p>Palm oil, garri & staple processing</p>
+          </div>
+        </div>
+        <div class="division-card">
+          <div class="division-icon">🍲</div>
+          <div class="division-card-text">
+            <h4>FreshPOT Ready-to-Eat</h4>
+            <p>Catering & institutional food services</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about" id="about">
+  <div class="section-eyebrow">
+    <div class="section-eyebrow-line"></div>
+    <span class="section-eyebrow-text">Who We Are</span>
+  </div>
+  <h2 class="section-title">Built on <em>Quality,</em><br>Driven by Purpose</h2>
+  <p class="section-sub">A diversified food enterprise committed to making safe, nutritious, and affordable food accessible to every Nigerian household.</p>
+
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-img-block">
+        <div class="about-img-pattern"></div>
+        <div class="about-img-text">
+          <span class="big-letter">B</span>
+          <div class="tagline">"Quality Food,<br><em>Every Table."</em></div>
+        </div>
+      </div>
+      <div class="about-float-card">
+        <strong>100%</strong>
+        <span>Nigerian Owned & Operated</span>
+      </div>
+    </div>
+
+    <div class="about-content">
+      <p style="font-size:15px;color:var(--text-muted);line-height:1.8;margin-bottom:28px;">
+        Blackrock Food Industries Limited was founded with a singular vision: to bridge the gap between Nigeria's abundant agricultural resources and the growing demand for high-quality packaged foods. We combine modern food processing technology with rigorous quality control to deliver products that families trust.
+      </p>
+      <p style="font-size:15px;color:var(--text-muted);line-height:1.8;margin-bottom:32px;">
+        Our integrated business model — spanning snack production, agro-commodity processing, and ready-to-eat food services — creates multiple value streams while supporting local farmers and the communities we operate in.
+      </p>
+
+      <div class="about-mission-cards">
+        <div class="mission-card">
+          <div class="mission-card-icon">🎯</div>
+          <h4>Our Vision</h4>
+          <p>One of Africa's most trusted and innovative food companies, enriching lives through quality.</p>
+        </div>
+        <div class="mission-card">
+          <div class="mission-card-icon">💡</div>
+          <h4>Our Mission</h4>
+          <p>Deliver safe, nutritious, and affordable food products while creating lasting value for all stakeholders.</p>
+        </div>
+      </div>
+
+      <div class="values-list">
+        <span class="value-tag">Quality Excellence</span>
+        <span class="value-tag">Integrity</span>
+        <span class="value-tag">Innovation</span>
+        <span class="value-tag">Sustainability</span>
+        <span class="value-tag">Customer Focus</span>
+        <span class="value-tag">Accountability</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVISIONS -->
+<section class="section divisions" id="divisions">
+  <div class="divisions-header">
+    <div>
+      <div class="section-eyebrow">
+        <div class="section-eyebrow-line"></div>
+        <span class="section-eyebrow-text">Our Business Divisions</span>
+      </div>
+      <h2 class="section-title">Three Divisions,<br><em>One Standard.</em></h2>
+    </div>
+    <div class="divisions-tabs">
+      <button class="tab-btn active" onclick="switchTab('snacks')">Snacks</button>
+      <button class="tab-btn" onclick="switchTab('agro')">Agro</button>
+      <button class="tab-btn" onclick="switchTab('freshpot-div')">FreshPOT</button>
+    </div>
+  </div>
+
+  <!-- Snacks -->
+  <div class="division-panel active" id="tab-snacks">
+    <div class="division-main">
+      <div class="division-info">
+        <span class="division-badge">Division 01</span>
+        <h3>Blackrock Snacks Division</h3>
+        <p>Premium snack products crafted from carefully selected ingredients, processed under strict hygiene standards. Targeted at schools, supermarkets, retail outlets, and consumers seeking convenient, quality snack options.</p>
+        <div class="product-grid">
+          <div class="product-card">
+            <span class="product-card-emoji">🍌</span>
+            <h5>Plantain Chips</h5>
+            <p>Selected plantains, premium processing, multiple flavors.</p>
+          </div>
+          <div class="product-card">
+            <span class="product-card-emoji">🥔</span>
+            <h5>Potato Chips</h5>
+            <p>Crispy, delicious potato snacks with broad flavor range.</p>
+          </div>
+          <div class="product-card">
+            <span class="product-card-emoji">🥜</span>
+            <h5>Peanut Burger</h5>
+            <p>Protein-rich, nutritious peanut-based snack products.</p>
+          </div>
+          <div class="product-card">
+            <span class="product-card-emoji">🫘</span>
+            <h5>Kuli-Kuli</h5>
+            <p>Traditional roasted groundnut, modernized and packaged.</p>
+          </div>
+        </div>
+      </div>
+      <div class="division-highlights">
+        <h4>Why Blackrock Snacks Stands Out</h4>
+        <ul class="highlight-list">
+          <li><span class="highlight-dot"></span>Strict food safety and hygiene compliance at every production stage</li>
+          <li><span class="highlight-dot"></span>Professional packaging that extends shelf life and enhances retail appeal</li>
+          <li><span class="highlight-dot"></span>Positioned for school canteens, events, supermarkets, and online delivery</li>
+          <li><span class="highlight-dot"></span>Competitive pricing aligned with the mass-market consumer</li>
+          <li><span class="highlight-dot"></span>Leverages Nigeria's growing snack consumption trend among youth</li>
+        </ul>
+        <div class="market-box">
+          <h5>Market Opportunity</h5>
+          <p>Nigeria's snack industry is expanding rapidly due to increasing urbanization, a growing youth population, and rising demand for convenient foods across modern retail channels.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Agro -->
+  <div class="division-panel" id="tab-agro">
+    <div class="division-main">
+      <div class="division-info">
+        <span class="division-badge">Division 02</span>
+        <h3>Blackrock Agro Commodities Division</h3>
+        <p>Sourcing, processing, packaging, and distributing staple food commodities that form the backbone of Nigerian household diets — delivered with the quality consistency modern consumers expect.</p>
+        <div class="product-grid">
+          <div class="product-card">
+            <span class="product-card-emoji">🫙</span>
+            <h5>Premium Palm Oil</h5>
+            <p>Naturally processed, hygienically packaged for retail and wholesale.</p>
+          </div>
+          <div class="product-card">
+            <span class="product-card-emoji">🍚</span>
+            <h5>Ijebu Garri</h5>
+            <p>Premium fermented garri with distinctive taste and nutritional value.</p>
+          </div>
+          <div class="product-card">
+            <span class="product-card-emoji">🌿</span>
+            <h5>Delta Garri</h5>
+            <p>Quality cassava flakes processed to established hygiene standards.</p>
+          </div>
+          <div class="product-card">
+            <span class="product-card-emoji">📦</span>
+            <h5>Wholesale Supply</h5>
+            <p>Direct bulk supply to distributors, retailers, and institutions.</p>
+          </div>
+        </div>
+      </div>
+      <div class="division-highlights">
+        <h4>Our Agro Advantage</h4>
+        <ul class="highlight-list">
+          <li><span class="highlight-dot"></span>Direct sourcing from local farmers keeps costs competitive and supply chain secure</li>
+          <li><span class="highlight-dot"></span>Rigorous quality control systems at every stage of processing</li>
+          <li><span class="highlight-dot"></span>Hygienic, modern packaging for both retail and wholesale formats</li>
+          <li><span class="highlight-dot"></span>Consistent supply chain ensuring reliable product availability</li>
+          <li><span class="highlight-dot"></span>Supports local agricultural economy and smallholder farmers</li>
+        </ul>
+        <div class="market-box">
+          <h5>Stable Daily Demand</h5>
+          <p>Staple foods like palm oil and garri form the core of Nigerian diets — demand is consistent, recession-proof, and growing with population expansion across the region.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FreshPOT div -->
+  <div class="division-panel" id="tab-freshpot-div">
+    <div class="division-main">
+      <div class="division-info">
+        <span class="division-badge">Division 03</span>
+        <h3>FreshPOT Ready-to-Eat Foods</h3>
+        <p>A branded food service division serving hotels, restaurants, corporate organizations, event caterers, and institutional consumers with freshly prepared, high-quality ready-to-eat meals and catering services.</p>
+        <div class="product-grid">
+          <div class="product-card">
+            <span class="product-card-emoji">🏨</span>
+            <h5>Hotel & Restaurant Supply</h5>
+            <p>Consistent bulk meal preparation for the hospitality sector.</p>
+          </div>
+          <div class="product-card">
+            <span class="product-card-emoji">🏢</span>
+            <h5>Corporate Catering</h5>
+            <p>Staff canteen solutions and office meal delivery programs.</p>
+          </div>
+          <div class="product-card">
+            <span class="product-card-emoji">🎉</span>
+            <h5>Event Catering</h5>
+            <p>Full-scale catering for weddings, parties, and corporate events.</p>
+          </div>
+          <div class="product-card">
+            <span class="product-card-emoji">🏫</span>
+            <h5>Institutional Supply</h5>
+            <p>Meals for schools, hospitals, and government institutions.</p>
+          </div>
+        </div>
+      </div>
+      <div class="division-highlights">
+        <h4>The FreshPOT Difference</h4>
+        <ul class="highlight-list">
+          <li><span class="highlight-dot"></span>Fresh, nutritious meals prepared under certified food safety conditions</li>
+          <li><span class="highlight-dot"></span>Scalable catering model designed for franchise expansion</li>
+          <li><span class="highlight-dot"></span>Serves both everyday consumers and premium institutional clients</li>
+          <li><span class="highlight-dot"></span>Responsive logistics to meet time-critical delivery requirements</li>
+          <li><span class="highlight-dot"></span>Built on the Blackrock quality brand, trusted across divisions</li>
+        </ul>
+        <div class="market-box">
+          <h5>Growing Food Services Market</h5>
+          <p>Nigeria's food delivery and institutional catering sector is expanding rapidly, driven by urbanization, corporate growth, and increased demand for convenient, high-quality meal solutions.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET -->
+<section class="section market" id="market">
+  <div class="section-eyebrow">
+    <div class="section-eyebrow-line"></div>
+    <span class="section-eyebrow-text">Market Position</span>
+  </div>
+  <h2 class="section-title">A Growing Industry,<br><em>Strategic Positioning.</em></h2>
+
+  <div class="market-grid">
+    <div class="market-opportunity-cards">
+      <div class="opp-card">
+        <div class="opp-number">218M+</div>
+        <div class="opp-label">Nigerian Consumers</div>
+        <div class="opp-desc">One of the world's largest consumer markets, with growing per-capita food expenditure year on year.</div>
+      </div>
+      <div class="opp-card">
+        <div class="opp-number">₦6T+</div>
+        <div class="opp-label">Food Industry Value</div>
+        <div class="opp-desc">Nigeria's food processing sector is among the largest contributors to GDP, with strong growth forecasts.</div>
+      </div>
+      <div class="opp-card">
+        <div class="opp-number">3.5%</div>
+        <div class="opp-label">Annual Pop. Growth</div>
+        <div class="opp-desc">One of the fastest-growing populations globally, driving sustained increase in food demand across all categories.</div>
+      </div>
+      <div class="opp-card">
+        <div class="opp-number">WA</div>
+        <div class="opp-label">Export Potential</div>
+        <div class="opp-desc">West Africa's regional trade corridors open pathways for packaged food export and brand expansion beyond Nigeria.</div>
+      </div>
+    </div>
+
+    <div class="market-advantages">
+      <div class="advantage-item">
+        <div class="advantage-num">01</div>
+        <div class="advantage-content">
+          <h4>Product Diversification</h4>
+          <p>Multiple product categories across snacks, staples, and food services reduce business risk while creating diverse revenue streams that perform across market cycles.</p>
+        </div>
+      </div>
+      <div class="advantage-item">
+        <div class="advantage-num">02</div>
+        <div class="advantage-content">
+          <h4>Local Sourcing Network</h4>
+          <p>Direct partnerships with Nigerian farmers reduce input costs, shorten supply chains, and ensure product freshness — while contributing to local agricultural development.</p>
+        </div>
+      </div>
+      <div class="advantage-item">
+        <div class="advantage-num">03</div>
+        <div class="advantage-content">
+          <h4>Quality Assurance Systems</h4>
+          <p>Rigorous hygiene, processing, and packaging standards build consumer confidence and position Blackrock products favorably in both retail and institutional supply chains.</p>
+        </div>
+      </div>
+      <div class="advantage-item">
+        <div class="advantage-num">04</div>
+        <div class="advantage-content">
+          <h4>Multi-Channel Distribution</h4>
+          <p>Simultaneous coverage across supermarkets, open markets, online platforms, and direct corporate supply ensures maximum product reach and resilient sales channels.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FRESHPOT FEATURE -->
+<section class="freshpot" id="freshpot">
+  <div class="freshpot-bg"></div>
+  <div class="freshpot-inner">
+    <div class="freshpot-left">
+      <div class="freshpot-logo">
+        <div class="freshpot-icon">🍲</div>
+        <div class="freshpot-wordmark">
+          <strong>FreshPOT</strong>
+          <span>Ready-to-Eat Foods</span>
+        </div>
+      </div>
+      <h2>Where <em>Freshness</em><br>Meets Convenience.</h2>
+      <p>FreshPOT is Blackrock's dedicated food service brand — built to serve Nigeria's growing demand for high-quality, freshly prepared meals across hotels, corporate organizations, event venues, and institutions.</p>
+      <div class="freshpot-features">
+        <div class="freshpot-feature">
+          <div class="feature-check">✓</div>
+          <div class="freshpot-feature-text">
+            <strong>Certified Food Safety Practices</strong>
+            <span>All meals prepared under verified hygiene and safety protocols</span>
+          </div>
+        </div>
+        <div class="freshpot-feature">
+          <div class="feature-check">✓</div>
+          <div class="freshpot-feature-text">
+            <strong>Franchise-Ready Model</strong>
+            <span>Scalable operations designed for nationwide expansion</span>
+          </div>
+        </div>
+        <div class="freshpot-feature">
+          <div class="feature-check">✓</div>
+          <div class="freshpot-feature-text">
+            <strong>Institutional Partnership Programs</strong>
+            <span>Tailored supply agreements for corporates, schools & hospitals</span>
+          </div>
+        </div>
+        <div class="freshpot-feature">
+          <div class="feature-check">✓</div>
+          <div class="freshpot-feature-text">
+            <strong>Responsive Logistics</strong>
+            <span>On-time delivery to meet the demands of event and corporate clients</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="freshpot-right">
+      <div class="target-markets">
+        <h4>Who We Serve</h4>
+        <div class="target-market-grid">
+          <div class="target-item"><span class="target-item-dot"></span>Hotels & Resorts</div>
+          <div class="target-item"><span class="target-item-dot"></span>Restaurants</div>
+          <div class="target-item"><span class="target-item-dot"></span>Event Caterers</div>
+          <div class="target-item"><span class="target-item-dot"></span>Corporate Offices</div>
+          <div class="target-item"><span class="target-item-dot"></span>Schools & Universities</div>
+          <div class="target-item"><span class="target-item-dot"></span>Hospitals</div>
+          <div class="target-item"><span class="target-item-dot"></span>Government Institutions</div>
+          <div class="target-item"><span class="target-item-dot"></span>Retail Consumers</div>
+        </div>
+
+        <div style="margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);">
+          <p style="font-size:13px;color:rgba(255,255,255,0.5);margin-bottom:16px;">Long-term roadmap includes franchise development across major Nigerian cities, establishing FreshPOT as a recognized food service brand throughout West Africa.</p>
+          <a href="#invest" class="btn-primary" style="display:inline-block;">Partner With FreshPOT</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="section impact" id="impact">
+  <div class="section-eyebrow">
+    <div class="section-eyebrow-line"></div>
+    <span class="section-eyebrow-text">Social Impact</span>
+  </div>
+  <h2 class="section-title">Business That <em>Builds</em><br>Communities.</h2>
+  <p class="section-sub">Blackrock Food Industries is committed to creating lasting positive impact beyond profit — investing in people, farmers, and the future of Nigerian food security.</p>
+
+  <div class="impact-grid">
+    <div class="impact-card">
+      <span class="impact-card-icon">👷</span>
+      <h3>Jobs</h3>
+      <h4>Job Creation</h4>
+      <p>Creating meaningful employment opportunities for Nigerians across production, distribution, sales, and food services.</p>
+    </div>
+    <div class="impact-card">
+      <span class="impact-card-icon">🌾</span>
+      <h3>Farms</h3>
+      <h4>Farmer Support</h4>
+      <p>Partnering directly with local farmers and smallholder producers, providing stable income and market access.</p>
+    </div>
+    <div class="impact-card">
+      <span class="impact-card-icon">🧑‍🎓</span>
+      <h3>Youth</h3>
+      <h4>Youth Empowerment</h4>
+      <p>Providing skills development and employment pathways for Nigeria's large and growing youth population.</p>
+    </div>
+    <div class="impact-card">
+      <span class="impact-card-icon">🍽️</span>
+      <h3>Food</h3>
+      <h4>Food Security</h4>
+      <p>Strengthening Nigeria's food supply chain through quality processing, reliable distribution, and affordable pricing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INVESTMENT -->
+<section class="investment" id="invest">
+  <div class="section-eyebrow">
+    <div class="section-eyebrow-line"></div>
+    <span class="section-eyebrow-text" style="color:var(--gold)">Investment & Partnership</span>
+  </div>
+  <h2 class="section-title" style="color:var(--white);">A Unique Opportunity in<br><em>Nigeria's Food Future.</em></h2>
+  <p class="section-sub">Blackrock Food Industries invites investors, development partners, and distributors to join a growing, integrated food enterprise with clear expansion milestones and strong market fundamentals.</p>
+
+  <div class="investment-grid">
+    <div class="funding-areas">
+      <div class="funding-row">
+        <div class="funding-icon">🏭</div>
+        <div class="funding-text">
+          <h4>Production Equipment</h4>
+          <p>Acquisition and upgrade of processing and packaging machinery across all three divisions.</p>
+        </div>
+      </div>
+      <div class="funding-row">
+        <div class="funding-icon">🏗️</div>
+        <div class="funding-text">
+          <h4>Factory Expansion</h4>
+          <p>Scaling production capacity to meet growing demand from retail, institutional, and export markets.</p>
+        </div>
+      </div>
+      <div class="funding-row">
+        <div class="funding-icon">🚛</div>
+        <div class="funding-text">
+          <h4>Distribution Fleet</h4>
+          <p>Dedicated logistics vehicles to build a structured, reliable distribution network statewide and beyond.</p>
+        </div>
+      </div>
+      <div class="funding-row">
+        <div class="funding-icon">📦</div>
+        <div class="funding-text">
+          <h4>Packaging & Working Capital</h4>
+          <p>Premium packaging materials and operational capital to maintain consistent production cycles.</p>
+        </div>
+      </div>
+      <div class="funding-row">
+        <div class="funding-icon">📣</div>
+        <div class="funding-text">
+          <h4>Marketing & Brand Development</h4>
+          <p>Nationwide brand awareness campaigns, digital marketing, and trade promotion programs.</p>
+        </div>
+      </div>
+      <div class="funding-row">
+        <div class="funding-icon">💻</div>
+        <div class="funding-text">
+          <h4>Technology & Systems</h4>
+          <p>Operational technology and management systems to support scaling across all divisions.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="investment-cta-box">
+      <h3>Five-Year <em>Growth Vision</em></h3>
+      <p>Within five years, Blackrock Food Industries aims to establish a dominant presence in Nigeria's food industry with clear, measurable milestones.</p>
+      <ul class="outcomes-list">
+        <li><span class="outcome-check">✓</span>Nationwide distribution network established</li>
+        <li><span class="outcome-check">✓</span>Leading food processing and catering brand recognition</li>
+        <li><span class="outcome-check">✓</span>Sustainable employment base created</li>
+        <li><span class="outcome-check">✓</span>Significant and measurable revenue growth achieved</li>
+        <li><span class="outcome-check">✓</span>Export channels into West African regional markets opened</li>
+        <li><span class="outcome-check">✓</span>FreshPOT franchise model launched and operating</li>
+      </ul>
+      <a href="mailto:info@blackrockfoodindustries.com" class="btn-primary" style="display:inline-block;">Contact Us to Partner</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="margin-bottom:0;">
+        <div class="nav-logo-icon">B</div>
+        <div class="nav-logo-text">
+          Blackrock Food
+          <span>Industries Limited</span>
+        </div>
+      </a>
+      <p>Delivering quality food products from farm to table, across Nigeria and West Africa.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Divisions</h5>
+      <ul>
+        <li><a href="#divisions">Blackrock Snacks</a></li>
+        <li><a href="#divisions">Agro Commodities</a></li>
+        <li><a href="#freshpot">FreshPOT Ready-to-Eat</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#market">Market & Strategy</a></li>
+        <li><a href="#impact">Social Impact</a></li>
+        <li><a href="#invest">Investment</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="mailto:info@blackrockfoodindustries.com">info@blackrockfoodindustries.com</a></li>
+        <li><a href="#">Nigeria, Delta State</a></li>
+        <li><a href="#">Partner With Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Blackrock Food Industries Limited. All rights reserved.</p>
+    <p>Crafted with <span>♥</span> in Nigeria</p>
+  </div>
+</footer>
+
+<script>
+  function switchTab(id) {
+    document.querySelectorAll('.division-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.borderBottomColor = window.scrollY > 60
+      ? 'rgba(200,150,12,0.35)'
+      : 'rgba(200,150,12,0.2)';
+  });
+</script>
+</body>
+</html>
